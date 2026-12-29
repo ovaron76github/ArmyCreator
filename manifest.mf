@@ -1,0 +1,3 @@
+Manifest-Version: 1.0
+SplashScreen-Image: META-INF//ArmyCreator_logo.png
+X-COMMENT: Build for WarhammerCE

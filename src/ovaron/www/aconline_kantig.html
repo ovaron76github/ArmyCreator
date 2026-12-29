@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ArmyCreator Online</title>
+
+	<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+	<link rel="manifest" href="./site.webmanifest">
+	<link rel="mask-icon" href="./safari-pinned-tab.svg" color="#5bbad5">
+	<meta name="msapplication-TileColor" content="#da532c">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="./css/bootstrap.min.css">
+	<link rel="stylesheet" href="./pictures/icons/bootstrap-icons.css">
+	<link rel="stylesheet" href="./css/acweb.css">
+	<script src="./js/jquery-3.6.0.min.js"></script>
+	<script src="./js/bootstrap.bundle.js"></script>
+	<script src="./js/input-spinner.js"></script>
+	<script src="./js/acweb.js"></script>
+</head>
+
+<body class="myBodyColor fixScrolling myBodyFix" id="top">
+	<nav class="navbar navbar-expand-md navbar-dark fixed-top header bg-dark">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="#top"><img src="pictures/ArmyCreator.png" style="width: 60px;"></a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+				aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarCollapse">
+				<ul class="navbar-nav me-auto mb-2 mb-md-0">
+					<li class="nav-item">
+						<a class="nav-link" href="./index.html">Army selection</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#categoryList">Categories</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#unitlist">Units</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#optionlist">Options</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#rosterArea">Roster</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#calculationArea">Calculation</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" href="#actionArea">Actions</a>
+					</li>
+				</ul>
+				<ul class="navbar-nav navbar-right">
+					<li>
+						<a style="float:right;font-size:smaller;color:#e8692d;" class="btn myHeaderColor" id="mode"
+							onclick="toggleDisplayMode();">Light/Dark</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!--Army Name-->
+	<div class="container-fluid">
+		<div class="w-auto text-start">
+			<div>
+				<div style="float: left;" id="armyIcon"></div>
+				<div id="armyinfo" style="font-weight: bold;font-style: italic; color:#e8692d;">ArmyName</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Category List-->
+	<div class="container-fluid" style="padding-top:25px;">
+		<div class="w-auto">
+			<div class="card text fixScrolling shadow" id="categoryList">
+				<div style="background-color:#f4b477;">
+					<div class="btn" data-bs-toggle="collapse" href="#categories" role="button" aria-expanded="false"
+						aria-controls="categories">
+						<i class="bi bi-chevron-down"></i> <b>Categories</b>
+					</div>
+				</div>
+
+				<div class="colapse show" id="categories">
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Units and Options-->
+	<div class="container-fluid">
+		<div class="w-auto">
+			<div class="row">
+				<div class="col-md card-text fixScrolling" id="unitlist" style="padding-top:20px;">
+					<div style="background-color:#f4b477;">
+						<div class="btn" data-bs-toggle="collapse" href="#collapseUnits" role="button"
+							aria-expanded="false" aria-controls="collapseUnits">
+							<i class="bi bi-chevron-down"></i> <b>Units</b>
+						</div>
+					</div>
+					<div class="collapse show shadow" id="collapseUnits">
+						<div class="myDivColor" id="categoryUnits"></div>
+					</div>
+				</div>
+
+				<div class="col-md card-text fixScrolling" id="optionlist" style="padding-top:20px;">
+					<div style="background-color:#f4b477;">
+						<div class="btn" data-bs-toggle="collapse" href="#collapseOptions" role="button"
+							aria-expanded="false" aria-controls="collapseOptions">
+							<i class="bi bi-chevron-down"></i> <b>Options</b>
+						</div>
+					</div>
+					<div class="collapse show shadow" id="collapseOptions">
+						<div id="unitOptions" class="card-header myDivColor"></div>
+						<div id="unitOptionActions" class="card-header myDivColor">
+							<button type="button" class="btn btn-outline-success btn-sm" id="btnAddUnit"
+								onclick="addActualUnitToRoster();">Add</button>
+							<button type="button" class="btn btn-outline-warning btn-sm"
+								onclick="addActualUnitToRoster('replace');">Update</button>
+							<button type="button" class="btn btn-outline-danger btn-sm" style="float:right;"
+								onclick="deselectAllOptions();">Clear</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Roster Area-->
+	<div class="container-fluid" style="padding-top:20px;">
+		<div class="w-auto">
+			<div class="card text fixScrolling shadow" id="rosterArea">
+				<div style="background-color:#f4b477;">
+					<div class="btn" data-bs-toggle="collapse" href="#rosterTable" role="button" aria-expanded="false"
+						aria-controls="rosterTable">
+						<i class="bi bi-chevron-down"></i> <b>Roster</b>
+					</div>
+				</div>
+
+				<div class="collapse show myDivColor" id="rosterTable"></div>
+				<div id="clrRoster" class="card-header myDivColor">
+					<button type="button" class="btn btn-outline-danger btn-sm" style="float:right;" id="bntClearRoster"
+						onclick="clearRosterConfirmation();">Clear</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Roster check-->
+	<div class="container-fluid" style="padding-top:20px;">
+		<div class="w-auto">
+			<div class="card text fixScrolling shadow" id="rosterCheckArea">
+				<div style="background-color:#f4b477;">
+					<div class="btn" data-bs-toggle="collapse" href="#rostercheck" role="button" aria-expanded="false"
+						aria-controls="rostercheck">
+						<i class="bi bi-chevron-down"></i> <b>Checks</b>
+					</div>
+				</div>
+
+				<div class="collapse show myDivColor card-body" id="rostercheck">No errors found.</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!--Calculation Area + Action buttons-->
+	<div class="container-fluid">
+		<div class="w-auto">
+			<div class="row">
+
+				<!-- Calculation Area-->
+				<div class="col-md" style="padding-top:20px;">
+					<div class=" card text fixScrolling shadow" id="calculationArea">
+						<div style="background-color:#f4b477;">
+							<div class="btn" data-bs-toggle="collapse" href="#calculation" role="button"
+								aria-expanded="false" aria-controls="calculation">
+								<i class="bi bi-chevron-down"></i> <b>Calculation</b>
+							</div>
+						</div>
+						<div class="collapse show myDivColor" id="calculation">
+						</div>
+					</div>
+				</div>
+
+				<!--Action buttons-->
+				<div class="col-md" style="padding-top:20px;">
+					<div class="card text fixScrolling shadow" id="actionArea">
+						<div class=" card text">
+							<div style="background-color:#f4b477;">
+								<div class="btn" data-bs-toggle="collapse" href="#actions" role="button"
+									aria-expanded="false" aria-controls="actions">
+									<i class="bi bi-chevron-down"></i> <b>Actions</b>
+								</div>
+							</div>
+							<div class="collapse show myDivColor" id="actions">
+								<div class="container-fluid" style="margin-left:-10px;">
+									<div class="dropdown w-auto" style="float:left">
+										<button class="btn btn-sm dropdown-toggle"
+											style="background-color:#f4b477;margin-top:10px;margin-bottom:10px;"
+											type="button" id="uploadButton" data-bs-toggle="dropdown"
+											aria-expanded="false">Load</button>
+										<ul class="dropdown-menu" style="background-color:#f4b477;"
+											aria-labelledby="uploadButton">
+											<li><a class="dropdown-item" id="import-pfx-button">Load from Device</a>
+											</li>
+											<input type="file" id="file-input" />
+											<li><a class="dropdown-item" id="cloudLoginBtn" data-bs-toggle="modal"
+													data-bs-target="#cloudLogin" title="Cloud login">Load from
+													CreatorCloud</a></li>
+										</ul>
+										<button class="btn btn-sm dropdown-toggle"
+											style="background-color:#f4b477;margin-top:10px;margin-bottom:10px;"
+											type="button" id="showButton" data-bs-toggle="dropdown"
+											aria-expanded="false">Show</button>
+										<ul class="dropdown-menu" style="background-color:#f4b477;"
+											aria-labelledby="showButton">
+											<li><a class="dropdown-item" id="showHtml"
+													onclick="createAndShowHtml();">Show HTML Roster</a></li>
+											<li><a class="dropdown-item" id="showBBCode" onclick="createBBcode();">Show
+													BBcode Roster</a></li>
+											<li><a class="dropdown-item" id="showTextCode"
+													onclick="createTextRoster();">Show Text Roster</a></li>
+										</ul>
+										<button class="btn btn-sm dropdown-toggle"
+											style="background-color:#f4b477;margin-top:10px;margin-bottom:10px;"
+											type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+											aria-expanded="false"> Download</button>
+										<ul class="dropdown-menu" style="background-color:#f4b477;"
+											aria-labelledby="dropdownMenuButton1">
+											<li><a class="dropdown-item" id="download"
+													onclick="downloadRoster();">Download Roster</a></li>
+											<li><a class="dropdown-item" id="downloadHTML"
+													onclick="createHtml();">Download HTML</a></li>
+										</ul>
+										<button class="btn btn-sm dropdown-toggle"
+											style="background-color:#f4b477;margin-top:10px;margin-bottom:10px;"
+											type="button" id="dropDownButtonUpload" data-bs-toggle="dropdown"
+											aria-expanded="false">Upload</button>
+										<ul class="dropdown-menu" style="background-color:#f4b477;"
+											aria-labelledby="dropDownButtonUpload">
+											<li><a class="dropdown-item" id="cloudUploadBtn" data-bs-toggle="modal"
+													data-bs-target="#cloudLoginUpload" title="Cloud login">Upload to
+													CreatorCloud</a></li>
+										</ul>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Attachment selection-->
+	<div class="modal fade" id="addAttachment" tabindex="-1" aria-labelledby="titleAttachment" aria-hidden="true"
+		uuid="">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header myDivColor">
+					<h5 class="modal-title" id="titleAttachment">Attach unit...</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body myDivColor" id="attachlist">
+				</div>
+				<div class="modal-footer myDivColor">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" onclick="saveAttachment();">Attach
+						selected</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Toast Message-->
+	<div id="placeToast"></div>
+
+	<!--Cloud Login Download-->
+	<div class="modal fade" id="cloudLogin" tabindex="-1" aria-labelledby="titleCloud" aria-hidden="true" uuid="">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header myDivColor">
+					<h5 class="modal-title" id="titleCloud">CreatorCloud login</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body myDivColor" id="userCredentials">
+					<div class="form-group">
+						<label for="userInput">Username</label>
+						<input type="username" class="form-control" id="userInput" placeholder="Enter username">
+					</div>
+					<div class="form-group">
+						<label for="inputPassword">Password</label>
+						<input type="password" class="form-control" id="inputPassword" placeholder="Password">
+					</div>
+				</div>
+				<div class="modal-footer myDivColor">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+					<button type="button" class="btn btn-primary" onclick="listCloudData();">Show rosters</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Cloud Login Upload-->
+	<div class="modal fade" id="cloudLoginUpload" tabindex="-1" aria-labelledby="titleCloud" aria-hidden="true" uuid="">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header myDivColor">
+					<h5 class="modal-title" id="titleCloudUpload">CreatorCloud Upload</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body myDivColor" id="userCredentialsUpload">
+					<div class="input-group mb-3">
+						<input type="username" class="form-control" id="userInputUpload"
+							placeholder="Enter cloud username">
+						<span class="input-group-text col-3" id="userSpan">Username</span>
+					</div>
+					<div class="input-group mb-3">
+						<input type="password" class="form-control" id="inputPasswordUpload"
+							placeholder="Enter cloud password">
+						<span class="input-group-text col-3" id="passwordSpan">Password</span>
+					</div>
+					<div class="input-group mb-3">
+						<input type="filename" class="form-control" id="inputFilenamedUpload"
+							placeholder="Roster filename for cloud" onkeyup="this.value = this.value.toLowerCase();">
+						<span class="input-group-text col-3" id="filenameSpan">Filename</span>
+					</div>
+					<div class="input-group mb-3">
+						<textarea class="form-control" id="descriptionUpload" aria-label="Description"
+							placeholder="Description for roster"></textarea>
+						<span class="input-group-text col-3" id="descriptionSpan">Comment</span>
+					</div>
+					<div class="form-check form-switch">
+						<input class="form-check-input" type="checkbox" id="shareWithOthersUpload">
+						<label class="form-check-label" for="shareWithOthersUpload">Don't share with other users</label>
+					</div>
+				</div>
+				<div class="modal-footer myDivColor">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+					<button type="button" class="btn btn-primary" onclick="uploadRostertoCloud();">Upload
+						roster</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Cloud roster list-->
+	<div class="modal fade" id="cloudRosterSelection" tabindex="-1" role="dialog"
+		aria-labelledby="cloudRosterSelectionTitle" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
+			<div class="modal-content">
+				<div class="modal-header myDivColor">
+					<h5 class="modal-title" id="cloudRosterSelectionTitle">Cloud Roster</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body myDivColor" id="cloudRosterSelectionText"></div>
+				<div class="modal-footer myDivColor">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal"
+						onclick="$('#cloudRosterSelection').modal('hide');">Cancel</button>
+					<button type="button" class="btn btn-primary" onclick="loadCloudRoster();">Load Roster</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--Confirmation box-->
+	<div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="confirmDialog" aria-hidden="true"
+		id="confirmBox">
+		<div class="modal-dialog modal-sm" role="document">
+			<div class="modal-content">
+				<div class="modal-header myDivColor">
+					<h5 class="modal-title" id="confirmDialogTitle">Confirmation</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body myDivColor" id="confirmText">Should list be deleted?</div>
+				<div class="modal-footer myDivColor">
+					<button type="button" class="btn btn-primary" id="modal-btn-yes">Yes</button>
+					<button type="button" class="btn btn-secondary" id="modal-btn-no">No</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		$('.navbar-collapse a').click(function () {
+			$(".navbar-collapse").collapse('hide');
+		});
+	</script>
+
+<br><br>
+
+</body>
+
+</html>
