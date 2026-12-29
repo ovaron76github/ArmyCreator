@@ -1,3 +1,3 @@
 # ArmyCreator
 
-ArmyCreator ist eine Desktop-Anwendung zur Erstellung und Verwaltung von Armee-Listen und dazugehörigen Daten. Das Projekt wurde in Java entwickelt und kann mit Apache Ant oder einer kompatiblen Java-/NetBeans-Umgebung gebaut werden.
+ArmyCreator is a desktop application for creating and managing army lists and related data. The project is developed in Java and can be built with Apache Ant or a compatible Java/NetBeans environment.
